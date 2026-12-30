@@ -1,0 +1,27 @@
+
+class Solution:
+    def countSmaller(self, nums):
+        sorted_nums = sorted(set(nums))
+        ranks = {num: i + 1 for i, num in enumerate(sorted_nums)}
+
+        tree = [0] * (len(sorted_nums) + 1)
+        result = []
+
+        def query(i):
+            total = 0
+            while i > 0:
+                total += tree[i]
+                i -= i & -i
+            return total
+
+        def update(i):
+            while i < len(tree):
+                tree[i] += 1
+                i += i & -i
+
+        for num in reversed(nums):
+            rank = ranks[num]
+            result.append(query(rank - 1))
+            update(rank)
+
+        return result[::-1]
